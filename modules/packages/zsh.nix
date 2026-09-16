@@ -27,7 +27,7 @@
         'm:{a-z0-9}={A-Z0-9}' \
         'r:|[._-]=* r:|=*' \
         'l:|=* r:|=*'
-    '' + builtins.readFile ../../files/zsh/nix-darwin-commands.zsh
+    '' + builtins.readFile ../../files/zsh/nix-home-commands.zsh
     + lib.optionalString config.programs.git.enable ''
 
       git() {

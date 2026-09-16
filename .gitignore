@@ -1,6 +1,44 @@
-result/
-result-*
+# Nix build outputs
+/result
+/result-*
+/repl-result
+/.direnv
+/check-result
+
+# Local editor and OS files
 .DS_Store
-.nix-home-managed
-.env
-.env.*
+.AppleDouble
+.LSOverride
+*~
+*.swp
+*.swo
+*.tmp
+*.bak
+*.orig
+
+# Local backups
+*.backup
+*.backup-*
+*.before-*
+*.migrated-to-*
+/*.backup.*
+
+# Logs and local state
+*.log
+/.nix-home-managed
+
+# Local secrets and legacy environment files
+*.secret
+*.secrets
+*.age
+*.key
+*.pem
+*.p12
+/.env
+/.env.*
+
+# Machine-local configuration and agent notes
+/local.nix
+/local-*.nix
+/AGENTS.md
+/MEMORY.md

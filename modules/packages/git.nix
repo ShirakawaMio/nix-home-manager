@@ -10,11 +10,13 @@
         email = "abcgfsmile@gmail.com";
       };
 
-      code.editor = "vim";
+      core = {
+        editor = "nvim";
+        excludesFile = "${config.xdg.configHome}/git/ignore";
+      };
       init.defaultBranch = "main";
-      core.excludesFile = "${config.home.homeDirectory}/.config/git/ignore";
     };
   };
 
-  xdg.configFile."git/ignore".source = ../files/git/ignore;
+  xdg.configFile."git/ignore".source = ../../files/git/ignore;
 }

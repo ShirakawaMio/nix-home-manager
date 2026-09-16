@@ -2,18 +2,28 @@
 
 {
   imports = [
-    ./modules/packages.nix
-    ./modules/shell.nix
-    ./modules/git.nix
-    ./modules/xdg-configs.nix
+    ./modules/packages
+    ./modules/policies
   ];
 
-  home.username = "mio";
-  home.homeDirectory = "/Users/mio";
+  xdg = {
+    enable = true;
 
-  # Keep this at the version used by the existing ~/.config/home-manager/home.nix.
-  home.stateVersion = "26.05";
+    configFile."nix/nix.conf".text = ''
+      extra-experimental-features = nix-command flakes
+      accept-flake-config = true
+    '';
+  };
 
-  nixpkgs.config.allowUnfree = true;
+  home = {
+    sessionVariables = {
+      EDITOR = "nvim";
+      VISUAL = "nvim";
+    };
+
+    sessionPath = [ ];
+    stateVersion = "26.05";
+  };
+
   programs.home-manager.enable = true;
 }
